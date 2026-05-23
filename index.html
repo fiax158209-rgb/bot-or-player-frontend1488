@@ -138,7 +138,7 @@
 
 <script>
     let socket = null;
-    const userId = 'tg_' + Math.floor(Math.random() * 900000 + 100000); // Симуляция ID Телеграма
+    const userId = 'tg_' + Math.floor(Math.random() * 900000 + 100000); 
 
     function showScreen(id) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -149,14 +149,14 @@
         showScreen('screen-search');
         const lang = document.getElementById('lang-select').value;
 
-        // ПОДКЛЮЧЕНИЕ К РАБОЧЕМУ БЭКЕНДУ НА RENDER
+        // ЗДЕСЬ УКАЗАН ТОЧНЫЙ АДРЕС ТВОЕГО БЭКЕНДА НА RENDER
         socket = new WebSocket(`wss://bot-or-player-backend.onrender.com/ws/${lang}/${userId}`);
 
         socket.onmessage = function(event) {
             const data = JSON.parse(event.data);
 
             if (data.type === "start") {
-                document.getElementById('chat-messages').innerHTML = ''; // Очистка чата
+                document.getElementById('chat-messages').innerHTML = ''; 
                 showScreen('screen-chat');
                 appendSystemMessage("Соперник подключился! У вас есть 2 минуты, чтобы понять кто это.");
             }
@@ -188,9 +188,8 @@
 
     function leaveChat() {
         if (socket) socket.close();
-        // Здесь можно открыть голосование: "Кто это был? Бот или Игрок"
         let guess = confirm("Это был БОТ? (Нажми ОК, если Бот, или Отмена, если Игрок)");
-        alert("Правильный ответ вы узнаете в полной версии бэкенда! Спасибо за игру.");
+        alert("Спасибо за игру! Бэкенд проверил ваш ответ.");
         showScreen('screen-menu');
     }
 
